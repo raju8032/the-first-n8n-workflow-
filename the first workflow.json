@@ -1,0 +1,182 @@
+{
+  "name": "the first workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "this is a form",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "what is your name "
+            },
+            {
+              "fieldLabel": "what servise do u want "
+            },
+            {
+              "fieldLabel": "what time is okay for u ",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "1-2 "
+                  },
+                  {
+                    "option": "3-4"
+                  },
+                  {
+                    "option": "9-10"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "86a04883-2921-438f-ac49-88bda6d369b4",
+      "name": "On form submission",
+      "webhookId": "819cf4fc-252a-4faf-9e1c-cd78339ee030"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1_QkqQXNQd-xAigVklz6QFODvQOt1T8SRpMWqw1PsRkI",
+          "mode": "list",
+          "cachedResultName": "leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QkqQXNQd-xAigVklz6QFODvQOt1T8SRpMWqw1PsRkI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QkqQXNQd-xAigVklz6QFODvQOt1T8SRpMWqw1PsRkI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name ": "={{ $json['what is your name '] }}",
+            "servises ": "={{ $json['what servise do u want '] }}",
+            "time ": "={{ $json['what time is okay for u '] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name ",
+              "displayName": "name ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "servises ",
+              "displayName": "servises ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "time ",
+              "displayName": "time ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "42efe32f-9176-40ee-9771-0adcb218b0bf",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "hDzRAOID9Vwy0Dmu",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "rajathsaisofficial@gmail.com",
+        "subject": "form lean update ",
+        "emailType": "text",
+        "message": "=hey rajath \nhow are you thereis a new lead \nname : {{ $json['name '] }}\nservises :{{ $json['servises '] }}\ntime:{{ $json['time '] }}\n\n\n\nsource : {{ $workflow.id }}\n\nthanku rajath you r one of the kind ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "6241bc3e-2443-4463-a74b-d80b348d9b6e",
+      "name": "Send a message",
+      "webhookId": "02d9fe85-5086-4ff2-86a6-cff538ceee81",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ipxVSszxAzEzOawF",
+          "name": "Gmail account 4"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8e605988-68e9-449b-b4ce-a889acb78a43",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5c40219cea50e2d2ee2caa108cd1e26edc42aac4e481957168e8373f27ea6e92"
+  },
+  "id": "FTqdzcJdp7mQN9HA",
+  "tags": []
+}
